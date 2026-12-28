@@ -1,4 +1,4 @@
-# Playwright E2E Test Automation Framework
+# Demoblaze-Playwright-Automation Framework
 
 A modular, scalable end-to-end (E2E) test automation framework built with **[Playwright](https://playwright.dev/)** and JavaScript, targeting **[Demoblaze](https://demoblaze.com/)**. It follows the **Page Object Model (POM)** design pattern, supports **Data-Driven Testing (DDT)**, **multi-environment configuration**, **GitHub Actions CI/CD**, and **Playwright Test Agents / MCP** integration in VS Code.
 
