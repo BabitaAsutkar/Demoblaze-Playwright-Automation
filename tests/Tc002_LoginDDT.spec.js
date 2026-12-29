@@ -3,7 +3,7 @@ const { LoginPage } = require("../Pages/LoginPage");
 const { HomePage } = require("../Pages/HomePage");
 const {ProductDiscriPage} = require("../Pages/ProductDetailPage");
 const {ProductPage} = require("../Pages/ProductPage");
-const LoginData = require("../Testdata/LoginData.json"); 
+const LoginData = require("../TestData/loginData.json");
 
 test.describe("SauceDemo POM Data Driven Login", () => {
   

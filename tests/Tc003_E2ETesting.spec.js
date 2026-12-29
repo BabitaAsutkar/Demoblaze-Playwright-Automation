@@ -3,9 +3,10 @@ const { LoginPage } = require("../Pages/LoginPage");
 const { HomePage } = require("../Pages/HomePage");
 const { ProductDetailPage } = require("../Pages/ProductDetailPage");
 const { ProductPage } = require("../Pages/ProductPage");
-const LoginData = require("../Testdata/LoginData.json"); 
+const LoginData = require("../TestData/loginData.json");
+
 const { cartPage } = require("../Pages/cartPage");
-const { SignUp } = require("../pages/SignUp");
+const { SignUp } = require("../Pages/SignUp");
 const { navbar } = require("../Component/navbar");
 
 test.describe("Demoblaze Comprehensive End-to-End E2E User Journey", () => {
