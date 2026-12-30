@@ -7,25 +7,33 @@ export class cartPage extends BasePage {
     //this.header= new navbar(page);
      this.fproductIncart= page.locator("//tbody/tr[1]/td[2]");
     this.productImg= page.locator(".tem img, #imgp img");
-    this.placeOrderBtn=page.locator(".btn.btn-success");
+    this.placeOrderBtn = page.getByRole('button', { name: 'Place Order' });
     this.name =page.locator("#name");
     this.country =page.locator("#country");
     this.city=page.locator("#city");
     this.Creaditcard =page.locator("#card");
     this.month=page.locator("#month");
     this.year=page.locator("#year");
-    this.purchaseBtn=page.locator("button[onclick='purchaseOrder()']");
+    this.purchaseBtn = page.getByRole('button', { name: 'Purchase' });
 
   }
      async getProductImageSrc() {
         await this.productImg.waitFor({ state: 'visible' });
         return await this.productImg.getAttribute('src');
     }
-    async clickPlaceOrderbtn(){
-        await this.placeOrderBtn.click();
-    }
+     async clickPlaceOrderbtn() {
+    // Wait for cart items to finish rendering so Bootstrap JS is ready
+    await expect(this.fproductIncart).toBeVisible();
+
+    // Retry clicking if the early click didn't trigger the modal
+    await expect(async () => {
+      await this.placeOrderBtn.click();
+      await expect(this.orderModal).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 10000 });
+  }
     async fillname(name){
        //await this.name.waitFor({ state: 'visible' });
+        await expect(this.name).toBeVisible();
       await this.name.fill(name);
     }
     async fillCountry(country){

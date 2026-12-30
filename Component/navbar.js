@@ -1,5 +1,5 @@
 const { expect } = require('@playwright/test'); 
-export class navbar{
+export class HeaderComponent{
     constructor(page){
         this.page=page;
         this.LogoBtn=page.locator("//button[@aria-label='Toggle navigation']");

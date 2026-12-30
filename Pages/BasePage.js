@@ -1,4 +1,6 @@
+
 import { HeaderComponent } from '../Component/navbar.js';
+
 
 export class BasePage {
     constructor(page) {

@@ -7,7 +7,7 @@ const LoginData = require("../TestData/loginData.json");
 
 const { cartPage } = require("../Pages/cartPage");
 const { SignUp } = require("../Pages/SignUp");
-const { navbar } = require("../Component/navbar");
+const { HeaderComponent } = require("../Component/navbar");
 
 test.describe("Demoblaze Comprehensive End-to-End E2E User Journey", () => {
     
@@ -25,7 +25,7 @@ test.describe("Demoblaze Comprehensive End-to-End E2E User Journey", () => {
     });
  
     const home = new HomePage(page);
-    const nav = new navbar(page);
+    const nav = new HeaderComponent(page);
     const loginPage = new LoginPage(page);
     const productDetail = new ProductDetailPage(page);
     const cart = new cartPage(page);
@@ -38,7 +38,8 @@ test.describe("Demoblaze Comprehensive End-to-End E2E User Journey", () => {
     await productpage.verifyProductInfo();
     await productDetail.ClickAddCartBtn();
     await page.waitForTimeout(3000);
-    await nav.ClickCartlnk();
+     await page.getByRole('link', { name: 'Cart', exact: true }).click();
+    
     await cart.clickPlaceOrderbtn();
 
     
