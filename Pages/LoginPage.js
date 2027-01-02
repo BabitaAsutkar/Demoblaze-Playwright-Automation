@@ -8,18 +8,41 @@ export class LoginPage extends BasePage {
     this.username = page.locator('#loginusername');
     this.password = page.locator('#loginpassword');
     this.loginBtn = page.getByRole('button', { name: 'Log in' });
-    this.loginModal = page.locator('#logInModal');
     this.welcomeUser = page.locator('#nameofuser');
   }
 
   async login(username, password) {
     await this.username.fill(username);
     await this.password.fill(password);
+
+    let handleDialog;
+    const dialogPromise = new Promise(resolve => {
+      handleDialog = async dialog => {
+        const message = dialog.message();
+        await dialog.accept();
+        resolve({ type: 'dialog', message });
+      };
+      this.page.on('dialog', handleDialog);
+    });
+
     await this.loginBtn.click();
 
-    // Wait for modal to close and user to be logged in
-    await expect(this.loginModal).toBeHidden();
-    await expect(this.welcomeUser).toBeVisible();
+    let outcome;
+    try {
+      outcome = await Promise.race([
+        dialogPromise,
+        this.welcomeUser.waitFor({ state: 'visible', timeout: 15000 })
+          .then(() => ({ type: 'loggedIn' })),
+      ]);
+    } finally {
+      this.page.off('dialog', handleDialog);
+    }
+
+    if (outcome.type === 'loggedIn') {
+      await expect(this.welcomeUser).toHaveText(`Welcome ${username}`);
+    }
+
+    return outcome;
   }
 }
 

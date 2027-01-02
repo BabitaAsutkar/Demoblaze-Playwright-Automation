@@ -8,7 +8,7 @@ export class ProductDetailPage extends BasePage {
     this.page = page;
     
     //this.header= new navbar(page);
-      this.addToCartBtn= page.locator(".btn.btn-success.btn-lg");
+      this.addToCartBtn = page.getByRole('link', { name: 'Add to cart' });
 
       
 
@@ -17,19 +17,15 @@ export class ProductDetailPage extends BasePage {
   
 
   async ClickAddCartBtn() {
-    
- /*  this.page.once('dialog', async dialog => {
-      console.log(`Alert text caught: ${dialog.message()}`);
-      await dialog.accept(); 
-   });*/
-  await this.addToCartBtn.click();
- 
-
-
-
-      
-        
-   
+    const dialogPromise = new Promise(resolve => {
+      this.page.once('dialog', async dialog => {
+        const message = dialog.message();
+        await dialog.accept();
+        resolve(message);
+      });
+    });
+    await this.addToCartBtn.click();
+    return dialogPromise;
   }
   
  

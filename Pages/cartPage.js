@@ -5,9 +5,10 @@ export class cartPage extends BasePage {
     super(page);
     this.page = page;
     //this.header= new navbar(page);
-     this.fproductIncart= page.locator("//tbody/tr[1]/td[2]");
-    this.productImg= page.locator(".tem img, #imgp img");
+    this.fproductIncart = page.locator('#tbodyid tr:first-child td:nth-child(2)');
+    this.productImg = page.locator('#tbodyid tr:first-child td:first-child img');
     this.placeOrderBtn = page.getByRole('button', { name: 'Place Order' });
+    this.orderModal = page.locator('#orderModal');
     this.name =page.locator("#name");
     this.country =page.locator("#country");
     this.city=page.locator("#city");
@@ -18,12 +19,14 @@ export class cartPage extends BasePage {
 
   }
      async getProductImageSrc() {
-        await this.productImg.waitFor({ state: 'visible' });
+
+    await expect(this.productImg).toBeVisible({ timeout: 10000 });
         return await this.productImg.getAttribute('src');
     }
      async clickPlaceOrderbtn() {
     // Wait for cart items to finish rendering so Bootstrap JS is ready
-    await expect(this.fproductIncart).toBeVisible();
+    //await expect(this.fproductIncart).toBeVisible();
+    await expect(this.fproductIncart).toBeVisible({ timeout: 15000 });
 
     // Retry clicking if the early click didn't trigger the modal
     await expect(async () => {

@@ -1,20 +1,17 @@
-const { expect } = require('@playwright/test'); 
-
+import { expect } from '@playwright/test';
 import { BasePage } from "./BasePage";
+
 export class ProductPage extends BasePage {
   constructor(page) {
     super(page);
     this.page = page;
-    //this.header= new navbar(page);
-      this.SamsungProduct= page.locator("//a[normalize-space()='Samsung galaxy s6']");
-
-    
-
+    this.samsungProduct = page.getByRole('link', { name: 'Samsung galaxy s6' });
+    this.welcomeUser = page.locator('#nameofuser');
   }
-
-  async verifyProductInfo(){
-
-    await this.SamsungProduct.click();
+  async verifyProductInfo() {
+    await this.samsungProduct.click();
   }
- 
-};
+  async verifyWithUserName(username) {
+    await expect(this.welcomeUser).toHaveText(`Welcome ${username}`);
+  }
+}

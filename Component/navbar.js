@@ -6,7 +6,7 @@ export class HeaderComponent{
         this.Homelnk=page.locator("li[class='nav-item active'] a[class='nav-link']");
         this.Contactlnk=page.locator("//a[normalize-space()='Contact']");
         this.AboutUslnk=page.locator("//a[normalize-space()='About us']");
-        this.Cartlnk=page.locator("#cartur");
+        this.Cartlnk = page.getByRole('link', { name: 'Cart', exact: true });
         this.Loginlnk=page.locator("#login2");
         this.SignUplnk=page.locator("#signin2");
         this.welcomeUserText = page.locator('#nameofuser');
@@ -37,7 +37,7 @@ async ClickLoginlnk(){
 
 }
 async ClickSignUp(){
-    await this.page.locator(this.SignUplnk).click();
+    await this.page.getByRole('link', { name: 'Sign up' }).click();
 }
 async verifyWithUserName(username) {
     
